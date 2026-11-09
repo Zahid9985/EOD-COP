@@ -2893,6 +2893,11 @@ generateBtn.addEventListener("click", () => {
           </div>
 
           <div class="input-group">
+            <label>Follow-up Time<span class="required-star">*</span></label>
+            <input type="time" id="followUpNoTime${i}" class="followUpNoTime" />
+          </div>
+
+          <div class="input-group">
             <label>Follow-Up<span class="required-star">*</span></label>
             <input type="text" id="followUpNo${i}" class="followUpNo" placeholder="Enter follow-up" />
           </div>
@@ -3177,6 +3182,7 @@ function setupSeniorToggle(leadBox, i) {
   const pickSenior = leadBox.querySelector(".pickSenior");
   const followUp = leadBox.querySelector(".followUp");
   const followUpNoDate = leadBox.querySelector(".followUpNoDate");
+  const followUpNoTime = leadBox.querySelector(".followUpNoTime");
   const followUpNo = leadBox.querySelector(".followUpNo");
 
   function toggleSenior(value) {
@@ -3187,8 +3193,10 @@ function setupSeniorToggle(leadBox, i) {
       if (pickSenior) pickSenior.required = true;
       if (followUp) followUp.required = true;
       if (followUpNoDate) followUpNoDate.required = false;
+      if (followUpNoTime) followUpNoTime.required = false;
       if (followUpNo) followUpNo.required = false;
       if (followUpNoDate) followUpNoDate.value = "";
+      if (followUpNoTime) followUpNoTime.value = "";
       if (followUpNo) followUpNo.value = "";
       seniorDetails.classList.add("active");
       if (noFollowupDetails) noFollowupDetails.classList.remove("active");
@@ -3199,9 +3207,11 @@ function setupSeniorToggle(leadBox, i) {
       if (followUp) followUp.required = false;
       if (pickSenior) pickSenior.value = "";
       if (followUp) followUp.value = "";
+      if (followUpNoTime) followUpNoTime.required = true;
       if (followUpNoDate) followUpNoDate.required = true;
       if (followUpNo) followUpNo.required = true;
       if (followUpNoDate) followUpNoDate.value = "";
+      if (followUpNoTime) followUpNoTime.value = "";
       if (followUpNo) followUpNo.value = "";
       seniorDetails.classList.remove("active");
       if (noFollowupDetails) noFollowupDetails.classList.add("active");
@@ -3213,8 +3223,10 @@ function setupSeniorToggle(leadBox, i) {
       if (followUp) followUp.value = "";
       if (noFollowupDetails) noFollowupDetails.style.display = "none";
       if (followUpNoDate) followUpNoDate.required = false;
+      if (followUpNoTime) followUpNoTime.required = false;
       if (followUpNo) followUpNo.required = false;
       if (followUpNoDate) followUpNoDate.value = "";
+      if (followUpNoTime) followUpNoTime.value = "";
       if (followUpNo) followUpNo.value = "";
       seniorDetails.classList.remove("active");
       if (noFollowupDetails) noFollowupDetails.classList.remove("active");
@@ -3277,6 +3289,7 @@ submitBtn.addEventListener("click", async () => {
       const followUpDate = box.querySelector(".followUp")?.value || "";
       const followUpTime = box.querySelector(".followUpTime")?.value || "";
       const followUpNoDate = box.querySelector(".followUpNoDate")?.value || "";
+      const followUpNoTime = box.querySelector(".followUpNoTime")?.value || "";
       const followUpNo = getFieldValue(box, ".followUpNo");
 
       if (
@@ -3290,7 +3303,7 @@ submitBtn.addEventListener("click", async () => {
         !tag ||
         !seniorSupport ||
         (seniorSupport === "Yes" && (!pickSeniorVal || !followUpDate)) ||
-        (seniorSupport === "No" && (!followUpNoDate || !followUpNo))
+        (seniorSupport === "No" && (!followUpNoDate || !followUpNoTime || !followUpNo))
       ) {
         if (!studentName) {
           const field = box.querySelector(".studentName");
@@ -3348,9 +3361,14 @@ submitBtn.addEventListener("click", async () => {
             captureFirstError(field);
           }
         }
-        if (seniorSupport === "No" && (!followUpNoDate || !followUpNo)) {
+        if (seniorSupport === "No" && (!followUpNoDate || !followUpNoTime || !followUpNo)) {
           if (!followUpNoDate) {
             const field = box.querySelector(".followUpNoDate");
+            markFieldError(field);
+            captureFirstError(field);
+          }
+          if (!followUpNoTime) {
+            const field = box.querySelector(".followUpNoTime");
             markFieldError(field);
             captureFirstError(field);
           }
@@ -3380,7 +3398,7 @@ submitBtn.addEventListener("click", async () => {
         seniorSupport,
         seniorName: seniorSupport === "Yes" ? pickSeniorVal || "" : "",
         followUpDate: seniorSupport === "No" ? followUpNoDate || "" : followUpDate || "",
-        followUpTime: followUpTime || "",
+        followUpTime: seniorSupport === "No" ? followUpNoTime || "" : followUpTime || "",
         followUp: seniorSupport === "No" ? followUpNo || "" : "",
         counselorRemarks: remarks,
         remarks
