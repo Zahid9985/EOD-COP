@@ -12,6 +12,10 @@ const summaryCounselor = document.getElementById("summaryCounselor");
 
 // INSTITUTE DATA: Institute -> Stream -> CourseType -> Courses
 const instituteData = {
+  "barasat amdanga college": {
+    streams: [],
+    courses: {}
+  },
   "VPCE UNDER JNMS": {
     streams: ["B.PHARM", "D.PHARM"],
     courses: {

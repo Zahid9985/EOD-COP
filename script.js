@@ -97,6 +97,10 @@ document.addEventListener("animationend", (event) => {
 
 // COMPREHENSIVE INSTITUTE DATA - ALL COLLEGES
 const instituteData = {
+  "Barasat Amdanga College": {
+    streams: [],
+    courses: {}
+  },
   "VPCE UNDER JNMS": {
     streams: ["Pharmacy"],
     courses: {
@@ -2502,7 +2506,7 @@ function buildAdmissionData() {
   Object.entries(instituteData).forEach(([instituteName, institute]) => {
     const courseTypes = buildCourseTypesForInstitutes([[instituteName, institute]]);
 
-    if (courseTypes.length > 0) {
+    if (courseTypes.length > 0 || Object.keys(institute.courses || {}).length === 0) {
       allInstitutes.push({
         institute: instituteName,
         courseTypes
